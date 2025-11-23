@@ -35,10 +35,25 @@ The frontend runs on `http://localhost:5173`.
 
 To deploy the extensions, you need the HubSpot CLI installed and authenticated.
 
+**First-time setup:**
+
+1. Copy the example config file:
 ```bash
 cd hubspot-project
+cp hubspot.config.yml.example hubspot.config.yml
+```
+
+2. Authenticate with HubSpot:
+```bash
+hs auth personalaccesskey
+```
+
+3. Upload the project:
+```bash
 hs project upload
 ```
+
+**Note:** The `hubspot.config.yml` file contains sensitive credentials and is excluded from version control.
 
 ## Features
 
