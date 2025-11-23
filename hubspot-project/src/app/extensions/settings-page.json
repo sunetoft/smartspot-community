@@ -1,0 +1,9 @@
+{
+    "type": "app-settings",
+    "data": {
+        "title": "Community Settings",
+        "module": {
+            "file": "SettingsPage.jsx"
+        }
+    }
+}

@@ -1,0 +1,13 @@
+defaultPortal: your-portal-name
+portals:
+  - name: dev
+    portalId: YOUR_DEV_PORTAL_ID
+    env: qa
+    accountType: STANDARD
+  - name: your-portal-name
+    portalId: YOUR_PORTAL_ID
+    env: prod
+    authType: personalaccesskey
+    accountType: STANDARD
+    # Note: After running 'hs auth personalaccesskey', this file will be auto-populated
+    # with your access token and personal access key. Keep this file secure and never commit it.

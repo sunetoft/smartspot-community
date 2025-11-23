@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               Int           @id @default(autoincrement())
+  email            String        @unique
+  password         String?
+  googleId         String?
+  name             String?
+  avatarUrl        String?
+  hubspotContactId String?       @unique
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  posts            Post[]
+  comments         Comment[]
+  groups           GroupMember[]
+  invitations      Invitation[] // Invitations sent by this user (if admin)
+  createdTopics    Topic[]
+  topicSubscriptions TopicSubscription[]
+  groupSubscriptions GroupSubscription[]
+}
+
+model Group {
+  id          Int           @id @default(autoincrement())
+  name        String
+  description String?
+  imageUrl    String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  members     GroupMember[]
+  posts       Post[]
+  invitations Invitation[]
+  topics      Topic[]
+  subscriptions GroupSubscription[]
+}
+
+model GroupMember {
+  id       Int      @id @default(autoincrement())
+  userId   Int
+  groupId  Int
+  role     String   @default("MEMBER") // ADMIN, MEMBER
+  joinedAt DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id])
+  group    Group    @relation(fields: [groupId], references: [id])
+
+  @@unique([userId, groupId])
+}
+
+model Post {
+  id        Int       @id @default(autoincrement())
+  content   String
+  imageUrl  String?
+  authorId  Int
+  groupId   Int
+  topicId   Int?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  author    User      @relation(fields: [authorId], references: [id])
+  group     Group     @relation(fields: [groupId], references: [id])
+  topic     Topic?    @relation(fields: [topicId], references: [id])
+  comments  Comment[]
+}
+
+model Topic {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  groupId     Int
+  creatorId   Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  group       Group    @relation(fields: [groupId], references: [id])
+  creator     User     @relation(fields: [creatorId], references: [id])
+  posts       Post[]
+  subscriptions TopicSubscription[]
+}
+
+model TopicSubscription {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  topicId   Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  topic     Topic    @relation(fields: [topicId], references: [id])
+  @@unique([userId, topicId])
+}
+
+model GroupSubscription {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  groupId   Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  group     Group    @relation(fields: [groupId], references: [id])
+  @@unique([userId, groupId])
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  authorId  Int
+  postId    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  author    User     @relation(fields: [authorId], references: [id])
+  post      Post     @relation(fields: [postId], references: [id])
+}
+
+model Invitation {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  email     String
+  groupId   Int
+  status    String   @default("PENDING") // PENDING, ACCEPTED, EXPIRED
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  group     Group    @relation(fields: [groupId], references: [id])
+  inviterId Int?
+  inviter   User?    @relation(fields: [inviterId], references: [id])
+}

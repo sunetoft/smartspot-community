@@ -1,0 +1,20 @@
+{
+    "name": "smartspot-community",
+    "displayName": "SmartSpot Community",
+    "description": "A community app for HubSpot contacts.",
+    "public": false,
+    "scopes": [
+        "crm.objects.contacts.read",
+        "crm.objects.contacts.write",
+        "timeline"
+    ],
+    "extensions": {
+        "crm": {
+            "cards": [
+                {
+                    "file": "extensions/community-card.json"
+                }
+            ]
+        }
+    }
+}
